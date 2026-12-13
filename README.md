@@ -1,33 +1,71 @@
-# SellerForge Free Web Tools & Chrome Extensions
+# SellerForge Web Tools
 
-A collection of fast, zero-signup web utilities and official Chrome Web Store extensions built for indie developers, creators, and e-commerce sellers.
+[![CI](https://github.com/zhurui231/sellerforge-web-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/zhurui231/sellerforge-web-tools/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-## Live Free Web Tools
+Privacy-first, zero-signup browser utilities, subtitle/media packages, and edge streaming workers built for developers, creators, and indie e-commerce operators.
 
-| Tool | What It Does | Live URL |
-| --- | --- | --- |
-| **SnapVee Studio** | All-in-one online video/audio downloader (100+ platforms), bilingual SRT/VTT/TXT subtitle editor, AI video summary + Mermaid mindmap, comment sentiment & viral analyzer, 6-platform social formatter, HD cover canvas & FFmpeg media converter/compressor/de-watermark toolkit | https://nuhuang.com/snapvee |
-| **Text-to-Diagram Studio** | Turn plain English arrows (`A -> B -> C`) or Mermaid 11 syntax into flowcharts, SaaS architectures, API sequences, ER schemas & mindmaps with watermark-free SVG & 2x Retina PNG export + stateless `#code=` share links | https://nuhuang.com/diagram |
-| **SellerForge AI E-Commerce Suite** | Amazon FBA / Shopify AI listing generator, 1-star review pain-point miner, 30s UGC ad scripts & FBA/ROAS net profit calculator | https://nuhuang.com/ |
-| **Free PDF Invoice Generator** | Instant watermark-free multi-currency A4 PDF invoices (100% client-side) | https://nuhuang.com/invoice |
-| **Venmo / PayPal / Cash App PayLink** | Generate pre-filled payment links and stateless shareable payment pages | https://nuhuang.com/paylink |
-| **China / 1688 / Yiwu Landed Cost Calc** | Convert factory RMB quotes, DDP freight, tariffs & Amazon fees into true net margin | https://nuhuang.com/sourcing |
-| **Pro Trading Position Size Calculator** | Exact position sizing, R-multiple & leverage risk management | https://nuhuang.com/trading |
+Live hosted suite: **[nuhuang.com/snapvee](https://nuhuang.com/snapvee)** · **[nuhuang.com/diagram](https://nuhuang.com/diagram)**
 
-## Official Google Chrome Web Store Extensions
+---
 
-- **AIChat2Doc Pro ($2.99 one-time)** — Export ChatGPT, Claude & Gemini conversations (preserving code blocks, tables & diagrams) into clean PDF, Markdown, or Word in 1 click:
-  - Chrome Web Store: https://chromewebstore.google.com/detail/gmfmmaecbnpooabplgampgbabgkmbeic
-  - Lifetime Pro Key: https://xinrui83.gumroad.com/l/voplsm
-- **EcomAsset Pro ($4.99 one-time)** — Batch-download high-resolution product images from Amazon, Shopify, 1688 & Taobao in 1 click:
-  - Chrome Web Store: https://chromewebstore.google.com/detail/jgnggjnmpaaokklcdcfehnbhfmfpigik
-  - Lifetime Pro Key: https://xinrui83.gumroad.com/l/gxepwu
+## Repository Structure
 
-## Privacy & Architecture
+```text
+sellerforge-web-tools/
+├── tools/                                # Standalone zero-build browser apps (open directly in any browser)
+│   ├── text-to-diagram/index.html        # Mermaid 11 + Plain-Text Arrow Studio (watermark-free SVG & 2x PNG)
+│   ├── watermark-free-invoice/index.html # Client-side PDF/Print invoice builder
+│   ├── cross-border-margin-calc/         # Landed-cost & marketplace margin calculator
+│   ├── trading-risk-calc/                # Position sizing, R-multiple & break-even win-rate calculator
+│   └── paylink-builder/                  # Zero-backend payment link sheet generator
+├── packages/                             # Reusable JS, Edge Worker & Python modules
+│   ├── subtitle-utils/vtt-parser.mjs     # Zero-dependency WebVTT/SRT parser, bilingual exporter & SSRF URL guard
+│   ├── cloudflare-edge-media-proxy/      # SSRF-allowlisted Cloudflare Pages streaming proxy (HTTP 206 Range)
+│   └── whisper-subtitle-cli/             # Local offline faster-whisper audio-to-JSON/SRT CLI
+├── tests/                                # Native Node.js test suite (node:test)
+└── .github/workflows/ci.yml              # Continuous integration (Node 20 + Python 3.11)
+```
 
-- Client-side tools (Diagram Studio, Invoice PDF, PayLink, Image Converter/Compressor, Interactive Watermark Brush, Cover Canvas) execute **100% locally in your browser**.
-- Server-assisted media & AI tools clean up temporary media files immediately after streaming your download.
+---
 
-## Feedback & Feature Requests
+## Quick Start
 
-Open an Issue in this repository if you want a new diagram template, platform extractor, or export format added!
+### 1. Run Any Browser Tool Locally (Zero Dependencies)
+Open any tool under `tools/` directly in Chrome, Safari, or Firefox — no bundler, build step, or backend required:
+
+```bash
+git clone https://github.com/zhurui231/sellerforge-web-tools.git
+cd sellerforge-web-tools
+open tools/text-to-diagram/index.html
+```
+
+### 2. Use the Subtitle & URL Sanitizer Module (Node.js >= 18)
+```js
+import { parseSubtitles, exportSubtitles, extractSafePublicUrl } from './packages/subtitle-utils/vtt-parser.mjs';
+
+const cues = parseSubtitles(rawVttString);
+const srt = exportSubtitles(cues, { format: 'srt', mode: 'both' });
+const safeUrl = extractSafePublicUrl(userSharedText);
+```
+
+### 3. Run Local Offline Whisper Transcription CLI (Python >= 3.9)
+```bash
+pip install faster-whisper
+python3 packages/whisper-subtitle-cli/transcribe_audio.py sample.wav
+```
+
+### 4. Run Tests & Lint
+```bash
+npm run lint
+npm test
+```
+
+---
+
+## Companion Chrome Extensions
+- **AIChat2Doc Pro** ([Chrome Web Store](https://chromewebstore.google.com/detail/gmfmmaecbnpooabplgampgbabgkmbeic)) — Export ChatGPT, Claude & Gemini chats cleanly to PDF, Word & Markdown.
+- **EcomAsset Pro** ([Chrome Web Store](https://chromewebstore.google.com/detail/gmfmmaecbnpooabplgampgbabgkmbeic)) — Batch extract clean product images & assets for e-commerce operators.
+
+## License
+Released under the [MIT License](./LICENSE).

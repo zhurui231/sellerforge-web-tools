@@ -1,0 +1,31 @@
+{
+  "name": "sellerforge-web-tools",
+  "version": "1.0.0",
+  "description": "Open-source browser-side developer & creator utilities: Mermaid/Plain-Arrow Diagram Studio, Watermark-Free Invoice & Risk Calculators, Subtitle VTT/SRT Parser, Local Whisper ASR CLI, and SSRF-Hardened Cloudflare Edge Media Proxy.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhurui231/sellerforge-web-tools.git"
+  },
+  "homepage": "https://nuhuang.com/snapvee",
+  "keywords": [
+    "developer-tools",
+    "mermaid",
+    "diagram",
+    "subtitle-parser",
+    "webvtt",
+    "srt",
+    "whisper",
+    "cloudflare-pages",
+    "invoice-generator",
+    "browser-tools"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint": "node --check packages/subtitle-utils/vtt-parser.mjs && node --check packages/cloudflare-edge-media-proxy/_worker.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
