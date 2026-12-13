@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Trading Position Size & Risk/Reward Calculator (Crypto, Forex, Stocks)</title>
+<meta name="description" content="Calculate exact position size, stop-loss risk, R-multiple, leverage margin, and expectancy in 1 second. Protect your trading account from blowing up.">
+<link rel="canonical" href="https://nuhuang.com/trading">
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
+<style>
+  :root { --bg:#070b14; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#3b82f6; --green:#10b981; --red:#ef4444; --gold:#f59e0b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding:14px 24px; border-bottom:1px solid var(--border); background:rgba(7,11,20,.92); position:sticky; top:0; z-index:20; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:16px; }
+  .nav a:hover, .nav a.active { color:#fff; }
+  .brand { font-weight:800; color:#fff !important; margin-left:0 !important; font-size:16px; }
+  .wrap { max-width:980px; margin:30px auto; padding:0 20px; }
+  .hero { margin-bottom:22px; }
+  h1 { font-size:28px; margin-bottom:6px; }
+  .sub { color:var(--muted); font-size:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  input { width:100%; background:#0b1120; border:1px solid #374151; color:#fff; border-radius:8px; padding:10px 12px; font-size:14px; font-weight:600; }
+  input:focus { outline:none; border-color:var(--accent); }
+  .pills { display:flex; gap:8px; margin-top:6px; }
+  .pill { background:#1f2937; border:1px solid #374151; color:#d1d5db; padding:4px 10px; border-radius:6px; font-size:12px; cursor:pointer; }
+  .pill:hover { border-color:var(--accent); color:#fff; }
+  .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kpi { background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi .k { font-size:11px; color:var(--muted); text-transform:uppercase; }
+  .kpi .v { font-size:22px; font-weight:800; margin-top:4px; }
+  .green { color:var(--green); } .red { color:var(--red); } .gold { color:var(--gold); }
+  .verdict { margin-top:14px; padding:12px 14px; border-radius:10px; font-size:13px; background:#0b1120; border-left:4px solid var(--green); }
+  .upsell { margin-top:24px; background:linear-gradient(135deg,#172554,#0f172a); border:1px solid #2563eb; border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  .btn-gold { background:linear-gradient(135deg,#f59e0b,#d97706); color:#111827; padding:12px 20px; border-radius:9px; font-weight:800; text-decoration:none; font-size:14px; white-space:nowrap; }
+  .disclaimer { margin-top:18px; font-size:11px; color:#6b7280; text-align:center; }
+</style>
+<meta property="og:title" content="RiskGuard Trading Position Size & R:R Calculator">
+<meta property="og:description" content="Calculate exact position size, max dollar risk, R-multiple, margin required, and break-even win rate for Crypto, Forex, and Stocks.">
+<meta property="og:url" content="https://nuhuang.com/trading">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RiskGuard Trading Position Size & R:R Calculator","url":"https://nuhuang.com/trading","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Calculate exact position size, max dollar risk, R-multiple, margin required, and break-even win rate for Crypto, Forex, and Stocks.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does position sizing prevent blowing up an account?","acceptedAnswer":{"@type":"Answer","text":"It calculates exact unit size from your fixed risk percentage and stop-loss distance so every losing trade costs a controlled amount."}},{"@type":"Question","name":"What R:R ratio should traders target?","acceptedAnswer":{"@type":"Answer","text":"A minimum 1:2 Risk-to-Reward ratio means you only need a 33.4% win rate to break even."}}]}]</script>
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="brand">⚡ SellerForge Tools</a>
+  <div>
+    <a href="/">AI Suite</a>
+    <a href="/invoice">Invoice PDF</a>
+    <a href="/trading" class="active">Trading Risk</a>
+    <a href="/sourcing">Landed Cost</a>
+    <a href="https://redflag.nuhuang.com/" target="_blank">TextDecoder AI</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Pro Position Size & Risk/Reward Calculator</h1>
+    <p class="sub">Works for Crypto, Forex, Futures & US Stocks. Never oversize a trade again.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:8px;">Trade Setup Parameters</h2>
+      <label>Account Balance ($)</label>
+      <input id="bal" type="number" value="10000" min="10">
+
+      <label>Risk Per Trade (%)</label>
+      <input id="riskPct" type="number" value="1.5" step="0.25" min="0.1" max="20">
+      <div class="pills">
+        <button class="pill" onclick="setRisk(0.5)">0.5% Prop</button>
+        <button class="pill" onclick="setRisk(1)">1% Safe</button>
+        <button class="pill" onclick="setRisk(2)">2% Standard</button>
+        <button class="pill" onclick="setRisk(3)">3% Aggressive</button>
+      </div>
+
+      <label>Entry Price ($)</label>
+      <input id="entry" type="number" value="100" step="0.01">
+
+      <label>Stop-Loss Price ($)</label>
+      <input id="sl" type="number" value="95" step="0.01">
+
+      <label>Take-Profit Target ($)</label>
+      <input id="tp" type="number" value="115" step="0.01">
+
+      <label>Leverage (1x = Spot / Cash)</label>
+      <input id="lev" type="number" value="1" min="1" max="100">
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:12px;">Exact Execution Numbers</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k">Position Size (Units)</div><div class="v" id="units">—</div></div>
+        <div class="kpi"><div class="k">Position Value ($)</div><div class="v" id="posVal">—</div></div>
+        <div class="kpi"><div class="k">Max Dollar Risk</div><div class="v red" id="maxLoss">—</div></div>
+        <div class="kpi"><div class="k">Target Profit ($)</div><div class="v green" id="targetProfit">—</div></div>
+        <div class="kpi"><div class="k">Risk : Reward Ratio</div><div class="v gold" id="rr">—</div></div>
+        <div class="kpi"><div class="k">Margin Required</div><div class="v" id="margin">—</div></div>
+      </div>
+      <div class="verdict" id="verdict">Enter your levels to see trade quality & break-even win rate.</div>
+    </div>
+  </div>
+
+  <div class="upsell">
+    <div>
+      <h3 style="font-size:18px;color:#fde68a;margin-bottom:4px;">📊 Stop Losing Money to Emotional Trades — Pro Trading Journal ($7.99)</h3>
+      <p style="font-size:13px;color:#cbd5e1;">Live-formula Excel Trading Journal + Automated Equity Curve + 2R Risk Dashboard + Prop-Firm Drawdown Tracker.</p>
+    </div>
+    <a class="btn-gold" href="https://xinrui83.gumroad.com/l/qoqhhl" data-gumroad-overlay-checkout="true" onclick="track('checkout_trading_journal')">Get Pro Journal — $7.99</a>
+  </div>
+  <p class="disclaimer">Mathematical calculator for educational & risk-management purposes only. Not financial advice.</p>
+</div>
+
+<script>
+const API = window.SELLERFORGE_API || '';
+function track(ev){ fetch(API+'/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev,page:'/trading'})}).catch(()=>{}); }
+track('pv_trading');
+
+function setRisk(v){ document.getElementById('riskPct').value = v; calc(); }
+
+function calc() {
+  const bal = +document.getElementById('bal').value || 0;
+  const riskPct = +document.getElementById('riskPct').value || 0;
+  const entry = +document.getElementById('entry').value || 0;
+  const sl = +document.getElementById('sl').value || 0;
+  const tp = +document.getElementById('tp').value || 0;
+  const lev = Math.max(1, +document.getElementById('lev').value || 1);
+
+  const stopDist = Math.abs(entry - sl);
+  const rewardDist = Math.abs(tp - entry);
+  if (!bal || !entry || !stopDist) return;
+
+  const isLong = entry > sl;
+  const riskUsd = bal * (riskPct / 100);
+  const units = riskUsd / stopDist;
+  const posVal = units * entry;
+  const profitUsd = units * rewardDist;
+  const rr = rewardDist / stopDist;
+  const margin = posVal / lev;
+  const beWinRate = (1 / (1 + rr)) * 100;
+
+  document.getElementById('units').textContent = units < 10 ? units.toFixed(4) : units.toFixed(2);
+  document.getElementById('posVal').textContent = '$' + posVal.toLocaleString(undefined,{maximumFractionDigits:2});
+  document.getElementById('maxLoss').textContent = '-$' + riskUsd.toFixed(2);
+  document.getElementById('targetProfit').textContent = '+$' + profitUsd.toFixed(2);
+  document.getElementById('rr').textContent = '1 : ' + rr.toFixed(2);
+  document.getElementById('margin').textContent = '$' + margin.toLocaleString(undefined,{maximumFractionDigits:2});
+
+  const v = document.getElementById('verdict');
+  const dir = isLong ? 'LONG' : 'SHORT';
+  const warn = margin > bal ? ' ⚠️ Required margin exceeds account balance — widen leverage or tighten size.' : '';
+  if (rr >= 2) {
+    v.style.borderLeftColor = '#10b981';
+    v.innerHTML = `<b>✅ Strong ${dir} Setup (${rr.toFixed(2)}R):</b> You only need a <b>${beWinRate.toFixed(1)}%</b> win rate to break even.${warn}`;
+  } else {
+    v.style.borderLeftColor = '#ef4444';
+    v.innerHTML = `<b>⚠️ Low R:R ${dir} Setup (${rr.toFixed(2)}R):</b> Requires <b>${beWinRate.toFixed(1)}%</b> win rate just to break even. Aim for ≥ 2.0R.${warn}`;
+  }
+}
+['bal','riskPct','entry','sl','tp','lev'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Text to Diagram Studio — Instant Flowchart, Architecture &amp; Sequence Maker (SVG/PNG)</title>
+<meta name="description" content="Turn plain bullet points or Mermaid syntax into crisp flowcharts, system architectures, sequence diagrams, ER schemas, and mindmaps in 1 second. Free watermark-free SVG &amp; 2x Retina PNG export, shareable links, zero signup.">
+<link rel="canonical" href="https://nuhuang.com/diagram">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Text to Diagram Studio — Instant Flowcharts, Architecture &amp; Mindmaps">
+<meta property="og:description" content="Convert plain English bullets or Mermaid code into HD SVG/PNG diagrams with 10 pro templates and instant shareable URLs. Zero signup, zero watermark.">
+<meta property="og:url" content="https://nuhuang.com/diagram">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SellerForge Text-to-Diagram Studio",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://nuhuang.com/diagram",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free instant browser-based text-to-diagram studio for flowcharts, SaaS architectures, API sequences, ER database models, and mindmaps with watermark-free SVG and 2x PNG export."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this text-to-diagram maker really free without watermarks?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can generate unlimited flowcharts, architecture diagrams, sequence charts, ER models, and mindmaps and export clean SVG or 2x Retina PNG images with zero watermarks and zero account signup." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate a diagram from plain English bullets without knowing Mermaid syntax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Switch to Simple Outline mode or type lines separated by arrows (e.g. Visitor -> Landing Page -> Checkout -> Email Receipt) and the tool converts it into a clean flowchart automatically." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does my diagram code leave my browser?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Rendering, SVG/PNG export, and shareable hash links run 100% client-side inside your browser for complete privacy." }
+    }
+  ]
+}
+</script>
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  :root { --bg:#070b14; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --indigo:#6366f1; --green:#10b981; --gold:#f59e0b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding:13px 22px; border-bottom:1px solid var(--border); background:rgba(7,11,20,.94); position:sticky; top:0; z-index:30; gap:12px; flex-wrap:wrap; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:13.5px; margin-left:14px; }
+  .nav a:hover, .nav a.active { color:#fff; font-weight:600; }
+  .brand { font-weight:800; color:#fff !important; margin-left:0 !important; font-size:16px; }
+  .wrap { max-width:1260px; margin:24px auto; padding:0 18px 50px; }
+  .hero { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+  h1 { font-size:27px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); font-size:14px; margin-top:4px; }
+  .badge { display:inline-block; font-size:11px; padding:3px 9px; border-radius:999px; background:rgba(56,189,248,.14); color:var(--accent); border:1px solid rgba(56,189,248,.35); margin-bottom:6px; font-weight:700; }
+  .tpl-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .tpl-btn { background:#111827; border:1px solid #334155; color:#cbd5e1; padding:6px 11px; border-radius:8px; font-size:12px; cursor:pointer; font-weight:600; transition:.15s; }
+  .tpl-btn:hover, .tpl-btn.active { border-color:var(--accent); background:#172554; color:#fff; }
+  .studio { display:grid; grid-template-columns:430px 1fr; gap:16px; align-items:stretch; }
+  @media (max-width:960px) { .studio { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; }
+  .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:6px; }
+  .tab { background:#0b1120; border:1px solid #334155; color:var(--muted); padding:5px 10px; border-radius:7px; font-size:12px; cursor:pointer; font-weight:600; }
+  .tab.active { background:#1d4ed8; border-color:#3b82f6; color:#fff; }
+  textarea { width:100%; min-height:390px; flex:1; background:#090e1a; color:#e2e8f0; border:1px solid #334155; border-radius:10px; padding:12px; font-family:'JetBrains Mono','SF Mono',ui-monospace,monospace; font-size:13px; line-height:1.55; resize:vertical; }
+  textarea:focus { outline:none; border-color:var(--accent); }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  select { background:#0b1120; color:#e2e8f0; border:1px solid #334155; border-radius:7px; padding:5px 9px; font-size:12px; }
+  .btn { background:#1e293b; border:1px solid #334155; color:#f8fafc; padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+  .btn:hover { border-color:var(--accent); }
+  .btn-primary { background:linear-gradient(135deg,#0284c7,#2563eb); border-color:#38bdf8; }
+  .btn-green { background:#059669; border-color:#10b981; }
+  .preview-wrap { flex:1; min-height:430px; border-radius:10px; border:1px solid #334155; overflow:auto; display:flex; align-items:center; justify-content:center; padding:22px; position:relative; transition:background .2s; }
+  .preview-wrap.theme-dark { background:#0b1120; }
+  .preview-wrap.theme-light { background:#ffffff; }
+  .preview-wrap.theme-warm { background:#fffbf2; }
+  #diagramOut svg { max-width:100%; height:auto; }
+  .err { color:#fca5a5; background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.35); padding:10px 12px; border-radius:8px; font-size:12px; margin-top:8px; display:none; font-family:monospace; white-space:pre-wrap; }
+  .toast { position:fixed; right:20px; bottom:20px; background:#0f172a; border:1px solid var(--accent); color:#fff; padding:10px 16px; border-radius:10px; font-size:13px; display:none; z-index:50; }
+  .upsell-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px; }
+  @media (max-width:860px) { .upsell-grid { grid-template-columns:1fr; } }
+  .upsell { background:linear-gradient(135deg,#172554,#0f172a); border:1px solid #2563eb; border-radius:14px; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+  .upsell-chrome { background:linear-gradient(135deg,#064e3b,#0f172a); border-color:#10b981; }
+  .btn-gold { background:linear-gradient(135deg,#f59e0b,#d97706); color:#111827; padding:10px 16px; border-radius:9px; font-weight:800; text-decoration:none; font-size:13px; white-space:nowrap; }
+  .btn-emerald { background:#10b981; color:#052e16; padding:10px 16px; border-radius:9px; font-weight:800; text-decoration:none; font-size:13px; white-space:nowrap; }
+  .faq { margin-top:26px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:860px) { .faq { grid-template-columns:1fr; } }
+  .faq-item { background:#0f172a; border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .faq-item h3 { font-size:14px; margin-bottom:6px; color:#e2e8f0; }
+  .faq-item p { font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="brand">⚡ SellerForge Tools</a>
+  <div>
+    <a href="/">AI Suite</a>
+    <a href="/diagram" class="active">Diagram Studio</a>
+    <a href="/invoice">Invoice PDF</a>
+    <a href="/paylink">PayLink</a>
+    <a href="/sourcing">Landed Cost</a>
+    <a href="/trading">Trading Risk</a>
+    <a href="/blog/">Blog</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="badge">100% FREE · ZERO SIGNUP · WATERMARK-FREE SVG &amp; 2x PNG</span>
+      <h1>Instant Text-to-Diagram Studio</h1>
+      <p class="sub">Turn plain arrow outlines or Mermaid code into clean flowcharts, SaaS architectures, API sequences, ER schemas &amp; mindmaps in 1 second.</p>
+    </div>
+    <div class="controls">
+      <button class="btn" onclick="copyShareLink()">🔗 Copy Shareable Link</button>
+      <button class="btn btn-primary" onclick="downloadSVG()">⬇ Export SVG</button>
+      <button class="btn btn-green" onclick="downloadPNG()">🖼 Export 2x PNG</button>
+    </div>
+  </div>
+
+  <div class="tpl-bar" id="tplBar"></div>
+
+  <div class="studio">
+    <div class="card">
+      <div class="card-top">
+        <div class="tabs">
+          <button class="tab active" id="modeMermaid" onclick="setMode('mermaid')">Mermaid Code</button>
+          <button class="tab" id="modeSimple" onclick="setMode('simple')">Plain Text Arrows</button>
+        </div>
+        <button class="btn" style="padding:4px 9px;font-size:12px" onclick="copyCode()">📋 Copy Code</button>
+      </div>
+      <textarea id="codeInput" spellcheck="false"></textarea>
+      <div id="errBox" class="err"></div>
+      <div style="margin-top:8px;font-size:11.5px;color:#94a3b8" id="modeHint">
+        Tip: Edit live — diagram updates instantly inside your browser. Nothing is uploaded to any server.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span style="font-size:13px;font-weight:700;color:#cbd5e1">Live HD Preview</span>
+        <div class="controls">
+          <label style="font-size:12px;color:#94a3b8">Theme:</label>
+          <select id="themeSel" onchange="renderDiagram()">
+            <option value="dark">Midnight Pro (Dark)</option>
+            <option value="default">Clean Light (Docs/Notion)</option>
+            <option value="forest">Forest Tech (Light)</option>
+            <option value="neutral">High-Contrast Print</option>
+            <option value="base">Warm Executive</option>
+          </select>
+          <label style="font-size:12px;color:#94a3b8">Zoom:</label>
+          <select id="zoomSel" onchange="applyZoom()">
+            <option value="0.8">80%</option>
+            <option value="1" selected>100%</option>
+            <option value="1.25">125%</option>
+            <option value="1.5">150%</option>
+          </select>
+        </div>
+      </div>
+      <div class="preview-wrap theme-dark" id="previewWrap">
+        <div id="diagramOut">Loading studio...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="upsell-grid">
+    <div class="upsell upsell-chrome">
+      <div>
+        <div style="font-size:11px;color:#6ee7b7;font-weight:700;margin-bottom:3px">OFFICIAL CHROME WEB STORE EXTENSION · ONE-TIME $2.99</div>
+        <h3 style="font-size:17px;color:#ecfdf5;margin-bottom:3px">AIChat2Doc Pro — Export AI Chats &amp; Diagrams in 1 Click</h3>
+        <p style="font-size:12.5px;color:#cbd5e1">Turn ChatGPT, Claude &amp; Gemini threads (including Mermaid diagrams &amp; code blocks) into clean PDF, Markdown or Word docs.</p>
+      </div>
+      <a class="btn-emerald" href="https://chromewebstore.google.com/detail/gmfmmaecbnpooabplgampgbabgkmbeic" target="_blank" rel="noopener" onclick="track('click_chrome_aichat2doc')">Add to Chrome ↗</a>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="font-size:11px;color:#fde68a;font-weight:700;margin-bottom:3px">FOR FREELANCERS, ARCHITECTS &amp; FOUNDERS · ONE-TIME $7.99</div>
+        <h3 style="font-size:17px;color:#fef3c7;margin-bottom:3px">Client Proposal, Scope &amp; Invoice Pro Kit</h3>
+        <p style="font-size:12.5px;color:#cbd5e1">Pair your architecture diagrams with matching client proposals, SOW contracts, milestone billing &amp; polite payment chasers.</p>
+      </div>
+      <a class="btn-gold" href="https://xinrui83.gumroad.com/l/dixhee" data-gumroad-overlay-checkout="true" onclick="track('checkout_diagram_kit')">Get Kit — $7.99</a>
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-item">
+      <h3>Why use Text-to-Diagram instead of drag-and-drop?</h3>
+      <p>Dragging boxes wastes 20 minutes aligning arrows. Typing 6 lines of text generates a pixel-perfect architecture or flowchart in seconds and diffs cleanly in Git, Notion, and PRs.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Zero Watermark SVG &amp; 2x Retina PNG</h3>
+      <p>Every export is crisp vector SVG (for Figma, slides, and docs) or high-DPI 2x PNG ready for GitHub READMEs, client decks, and technical specs.</p>
+    </div>
+    <div class="faq-item">
+      <h3>100% Local &amp; Shareable Without Accounts</h3>
+      <p>Click "Copy Shareable Link" to encode your diagram right into the URL hash—send it to teammates or clients with zero cloud storage or login friction.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = window.SELLERFORGE_API || '';
+function track(ev){ fetch(API+'/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev,page:'/diagram'})}).catch(()=>{}); }
+track('pv_diagram');
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(()=>t.style.display='none', 2600);
+}
+
+const TEMPLATES = [
+  {
+    name: 'SaaS Architecture',
+    code: `flowchart LR
+  U[User Browser] --> CDN[Cloudflare Edge / CDN]
+  CDN --> WEB[Web App / Landing Pages]
+  CDN --> API[API Gateway]
+  API --> AUTH[Auth & Session]
+  API --> AI[AI Worker Queue]
+  API --> DB[(PostgreSQL Primary)]
+  AI --> CACHE[(Redis Cache)]
+  API --> PAY[Stripe / Gumroad Webhook]
+  PAY --> DB`
+  },
+  {
+    name: 'API Sequence',
+    code: `sequenceDiagram
+  autonumber
+  actor Customer
+  participant Web as Checkout Page
+  participant Pay as Payment Gateway
+  participant API as Fulfillment API
+  Customer->>Web: Click Buy ($7.99)
+  Web->>Pay: Open Hosted Checkout
+  Pay-->>Customer: Receipt + Redirect
+  Pay->>API: Signed Webhook (order.paid)
+  API->>API: Generate License Key
+  API-->>Customer: Instant Download Email`
+  },
+  {
+    name: 'Startup Growth Funnel',
+    code: `flowchart TD
+  T1[SEO & Free Micro-Tools] --> LP[Tool Page / Instant Value]
+  T2[YouTube / X / Reddit Demo] --> LP
+  LP --> USE{User Exports Result}
+  USE -->|Free Share Link| VIRAL[Built-in Referral Traffic]
+  VIRAL --> LP
+  USE -->|Needs Pro Workflow| UP[One-Time $2.99-$9.99 Upgrade]
+  UP --> REV[Compounding Cash Flow]`
+  },
+  {
+    name: 'AI Agent Pipeline',
+    code: `flowchart LR
+  IN[User Goal / Raw Data] --> PLAN[Planner Agent]
+  PLAN --> R1[Web & Docs Search]
+  PLAN --> R2[Code & Data Sandbox]
+  R1 --> SYNTH[Verifier & Quality Gate]
+  R2 --> SYNTH
+  SYNTH -->|Pass| OUT[Verified Deliverable]
+  SYNTH -->|Fail| PLAN`
+  },
+  {
+    name: 'Database ER Schema',
+    code: `erDiagram
+  USER ||--o{ ORDER : places
+  USER {
+    uuid id PK
+    string email
+    string plan
+  }
+  ORDER ||--|{ ORDER_ITEM : contains
+  ORDER {
+    uuid id PK
+    decimal total_usd
+    string status
+  }
+  PRODUCT ||--o{ ORDER_ITEM : listed_in
+  PRODUCT {
+    uuid id PK
+    string title
+    decimal price_usd
+  }`
+  },
+  {
+    name: 'Order State Machine',
+    code: `stateDiagram-v2
+  [*] --> Draft
+  Draft --> PendingPayment : Checkout Created
+  PendingPayment --> Paid : Webhook Verified
+  PendingPayment --> Expired : 30m Timeout
+  Paid --> Delivered : Auto-License Sent
+  Delivered --> Refunded : Dispute / Request
+  Delivered --> [*]`
+  },
+  {
+    name: 'Product Roadmap',
+    code: `gantt
+  title 4-Week Lean Product Launch
+  dateFormat  YYYY-MM-DD
+  section Build
+  Core Free Tool MVP      :done, a1, 2026-01-01, 4d
+  SEO Schema & Fast Export:active, a2, after a1, 3d
+  section Monetize
+  Gumroad / Stripe Overlay:a3, after a2, 2d
+  Chrome Store Submission :a4, after a3, 5d
+  section Traffic
+  Product Hunt & Reddit   :a5, after a4, 7d`
+  },
+  {
+    name: 'Product Mindmap',
+    code: `mindmap
+  root((Micro-SaaS))
+    Acquisition
+      Free Utility Tools
+      Chrome Web Store
+      Programmatic SEO
+    Monetization
+      One-Time Pro Pack
+      Annual Team License
+    Retention
+      Zero Login Friction
+      Instant Export`
+  }
+];
+
+let mode = 'mermaid';
+let renderCount = 0;
+
+function simpleTextToMermaid(txt) {
+  const lines = txt.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!lines.length) return 'flowchart TD\n  A[Start] --> B[End]';
+  const nodes = new Map();
+  let idSeq = 1;
+  const getId = (label) => {
+    const clean = label.replace(/[\[\]"`]/g, '').trim();
+    if (!nodes.has(clean)) nodes.set(clean, 'N' + (idSeq++));
+    return `${nodes.get(clean)}["${clean}"]`;
+  };
+  const edges = [];
+  for (const line of lines) {
+    const parts = line.split(/\s*(?:->|→|=>)\s*/).filter(Boolean);
+    if (parts.length === 1) {
+      edges.push('  ' + getId(parts[0]));
+    } else {
+      for (let i = 0; i < parts.length - 1; i++) {
+        edges.push(`  ${getId(parts[i])} --> ${getId(parts[i+1])}`);
+      }
+    }
+  }
+  return 'flowchart TD\n' + edges.join('\n');
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('modeMermaid').classList.toggle('active', m === 'mermaid');
+  document.getElementById('modeSimple').classList.toggle('active', m === 'simple');
+  const ta = document.getElementById('codeInput');
+  const hint = document.getElementById('modeHint');
+  if (m === 'simple') {
+    ta.value = `Visitor lands on free tool -> Enters project details -> Clicks Export PNG\nClicks Export PNG -> Shares link with team -> New organic visitors\nClicks Export PNG -> Sees $7.99 Pro Kit -> Completes checkout`;
+    hint.textContent = 'Plain Text mode: Write one flow per line using -> arrows. Auto-converted to clean Mermaid flowchart.';
+  } else {
+    loadTemplate(0);
+    hint.textContent = 'Mermaid mode: Supports flowchart, sequenceDiagram, erDiagram, stateDiagram-v2, gantt, mindmap, pie.';
+  }
+  renderDiagram();
+}
+
+function loadTemplate(idx) {
+  mode = 'mermaid';
+  document.getElementById('modeMermaid').classList.add('active');
+  document.getElementById('modeSimple').classList.remove('active');
+  document.getElementById('codeInput').value = TEMPLATES[idx].code;
+  document.querySelectorAll('.tpl-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  renderDiagram();
+}
+
+async function renderDiagram() {
+  const raw = document.getElementById('codeInput').value.trim();
+  const code = mode === 'simple' ? simpleTextToMermaid(raw) : raw;
+  const theme = document.getElementById('themeSel').value;
+  const wrap = document.getElementById('previewWrap');
+  wrap.className = 'preview-wrap ' + (theme === 'dark' ? 'theme-dark' : theme === 'base' ? 'theme-warm' : 'theme-light');
+  const errBox = document.getElementById('errBox');
+  errBox.style.display = 'none';
+  try {
+    mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'loose', fontFamily: 'Inter, -apple-system, sans-serif' });
+    const id = 'mmd_' + (++renderCount);
+    const { svg } = await mermaid.render(id, code);
+    document.getElementById('diagramOut').innerHTML = svg;
+    applyZoom();
+  } catch (e) {
+    errBox.textContent = 'Syntax hint: ' + (e.message || String(e)).slice(0, 260);
+    errBox.style.display = 'block';
+  }
+}
+
+function applyZoom() {
+  const z = parseFloat(document.getElementById('zoomSel').value || '1');
+  const svg = document.querySelector('#diagramOut svg');
+  if (svg) svg.style.transform = `scale(${z})`;
+}
+
+function copyCode() {
+  const raw = document.getElementById('codeInput').value;
+  const code = mode === 'simple' ? simpleTextToMermaid(raw) : raw;
+  navigator.clipboard.writeText(code).then(() => showToast('Copied Mermaid code!'));
+}
+
+function copyShareLink() {
+  const raw = document.getElementById('codeInput').value;
+  const code = mode === 'simple' ? simpleTextToMermaid(raw) : raw;
+  const encoded = btoa(unescape(encodeURIComponent(code)));
+  const url = `${location.origin}${location.pathname}#code=${encoded}`;
+  navigator.clipboard.writeText(url).then(() => {
+    track('share_diagram');
+    showToast('Shareable link copied! Anyone opening it sees your exact diagram.');
+  });
+}
+
+function downloadSVG() {
+  const svg = document.querySelector('#diagramOut svg');
+  if (!svg) return showToast('Fix syntax before exporting.');
+  const clone = svg.cloneNode(true);
+  clone.style.transform = '';
+  const data = new XMLSerializer().serializeToString(clone);
+  const blob = new Blob([data], { type: 'image/svg+xml;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'diagram-sellerforge.svg';
+  a.click();
+  track('export_svg');
+  showToast('Clean watermark-free SVG downloaded!');
+}
+
+function downloadPNG() {
+  const svg = document.querySelector('#diagramOut svg');
+  if (!svg) return showToast('Fix syntax before exporting.');
+  const clone = svg.cloneNode(true);
+  clone.style.transform = '';
+  const rect = svg.getBoundingClientRect();
+  const w = Math.max(600, Math.round(rect.width || 900));
+  const h = Math.max(360, Math.round(rect.height || 540));
+  clone.setAttribute('width', w);
+  clone.setAttribute('height', h);
+  const svgStr = new XMLSerializer().serializeToString(clone);
+  const img = new Image();
+  img.onload = () => {
+    const scale = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = (w + 48) * scale;
+    canvas.height = (h + 48) * scale;
+    const ctx = canvas.getContext('2d');
+    const theme = document.getElementById('themeSel').value;
+    ctx.fillStyle = theme === 'dark' ? '#0b1120' : theme === 'base' ? '#fffbf2' : '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, 24, 24, w, h);
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'diagram-2x-sellerforge.png';
+    a.click();
+    track('export_png');
+    showToast('2x Retina PNG downloaded (zero watermark)!');
+  };
+  img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
+}
+
+// Init template bar & URL hash restore
+document.getElementById('tplBar').innerHTML = TEMPLATES.map((t, i) =>
+  `<button class="tpl-btn${i===0?' active':''}" onclick="loadTemplate(${i})">${t.name}</button>`
+).join('');
+
+let timer = null;
+document.getElementById('codeInput').addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(renderDiagram, 220);
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = location.hash.match(/code=([^&]+)/);
+  if (hash) {
+    try {
+      document.getElementById('codeInput').value = decodeURIComponent(escape(atob(hash[1])));
+      renderDiagram();
+      return;
+    } catch {}
+  }
+  loadTemplate(0);
+});
+</script>
+</body>
+</html>

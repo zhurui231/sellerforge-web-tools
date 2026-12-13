@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China / 1688 / Yiwu to Amazon FBA & Shopify Landed Cost Calculator</title>
+<meta name="description" content="Calculate true landed cost per unit from China factories (RMB or USD), air/sea freight, import tariff, Amazon FBA fees, PPC ACoS, and net ROI instantly.">
+<link rel="canonical" href="https://nuhuang.com/sourcing">
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
+<style>
+  :root { --bg:#090d16; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#10b981; --gold:#f59e0b; --red:#ef4444; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding:14px 24px; border-bottom:1px solid var(--border); background:rgba(9,13,22,.92); position:sticky; top:0; z-index:20; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:16px; }
+  .nav a:hover, .nav a.active { color:#fff; }
+  .brand { font-weight:800; color:#fff !important; margin-left:0 !important; font-size:16px; }
+  .wrap { max-width:1020px; margin:30px auto; padding:0 20px; }
+  h1 { font-size:27px; margin-bottom:6px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:1.05fr 1fr; gap:20px; }
+  @media (max-width:840px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  input { width:100%; background:#0b1120; border:1px solid #374151; color:#fff; border-radius:8px; padding:9px 11px; font-size:14px; font-weight:600; }
+  input:focus { outline:none; border-color:var(--accent); }
+  .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+  .kpi { background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi .k { font-size:11px; color:var(--muted); text-transform:uppercase; }
+  .kpi .v { font-size:22px; font-weight:800; margin-top:4px; }
+  .green { color:var(--accent); } .gold { color:var(--gold); } .red { color:var(--red); }
+  .breakdown { font-size:13px; border-top:1px solid var(--border); padding-top:12px; }
+  .b-row { display:flex; justify-content:space-between; padding:5px 0; color:#d1d5db; }
+  .upsell { margin-top:24px; background:linear-gradient(135deg,#064e3b,#0f172a); border:1px solid #10b981; border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  .btn-gold { background:linear-gradient(135deg,#f59e0b,#d97706); color:#111827; padding:12px 20px; border-radius:9px; font-weight:800; text-decoration:none; font-size:14px; white-space:nowrap; }
+</style>
+<meta property="og:title" content="China / 1688 / Yiwu to Amazon FBA Landed Cost Calculator">
+<meta property="og:description" content="Calculate exact landed cost per unit from China RMB factory quotes, DDP freight per kg, import duties, Amazon FBA fees, and break-even ACoS.">
+<meta property="og:url" content="https://nuhuang.com/sourcing">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"China / 1688 / Yiwu to Amazon FBA Landed Cost Calculator","url":"https://nuhuang.com/sourcing","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Calculate exact landed cost per unit from China RMB factory quotes, DDP freight per kg, import duties, Amazon FBA fees, and break-even ACoS.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is landed cost per unit calculated?","acceptedAnswer":{"@type":"Answer","text":"Factory price converted from RMB to USD plus DDP air/sea freight per kg plus import tariff percentage."}},{"@type":"Question","name":"What is Break-Even ACoS?","acceptedAnswer":{"@type":"Answer","text":"The maximum Amazon PPC advertising cost of sales percentage you can spend before losing money on a unit."}}]}]</script>
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="brand">⚡ SellerForge Tools</a>
+  <div>
+    <a href="/">AI Suite</a>
+    <a href="/invoice">Invoice PDF</a>
+    <a href="/trading">Trading Risk</a>
+    <a href="/sourcing" class="active">Landed Cost</a>
+    <a href="https://redflag.nuhuang.com/" target="_blank">TextDecoder AI</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <h1>China / Yiwu → Amazon FBA & Shopify Landed Cost Calculator</h1>
+  <p class="sub">Convert 1688 / Yiwu factory RMB quotes into real US/EU landed cost, net profit, ROI & break-even ACoS.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:6px;">Factory & Logistics Inputs</h2>
+      <div class="row2">
+        <div><label>Factory Unit Price (RMB ¥)</label><input id="rmb" type="number" value="28" step="0.5"></div>
+        <div><label>USD/RMB Exchange Rate</label><input id="fx" type="number" value="7.25" step="0.05"></div>
+      </div>
+      <div class="row2">
+        <div><label>Order Quantity (MOQ)</label><input id="moq" type="number" value="500" min="1"></div>
+        <div><label>Unit Weight (kg)</label><input id="kg" type="number" value="0.35" step="0.05"></div>
+      </div>
+      <div class="row2">
+        <div><label>Freight Rate ($/kg DDP)</label><input id="freightKg" type="number" value="4.5" step="0.5"></div>
+        <div><label>Import Tariff / Duty (%)</label><input id="duty" type="number" value="15" step="1"></div>
+      </div>
+      <div class="row2">
+        <div><label>Selling Price ($)</label><input id="sell" type="number" value="29.99" step="0.5"></div>
+        <div><label>Referral Fee (% — Amazon 15%)</label><input id="refPct" type="number" value="15" step="1"></div>
+      </div>
+      <div class="row2">
+        <div><label>FBA / 3PL Pick & Pack ($)</label><input id="fbaFee" type="number" value="4.75" step="0.25"></div>
+        <div><label>Est. PPC / Ad Cost (% ACoS)</label><input id="acos" type="number" value="12" step="1"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:12px;">Real Profit & Margin Breakdown</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k">Landed Cost / Unit</div><div class="v" id="landed">—</div></div>
+        <div class="kpi"><div class="k">Net Profit / Unit</div><div class="v green" id="netUnit">—</div></div>
+        <div class="kpi"><div class="k">Net Profit Margin</div><div class="v gold" id="margin">—</div></div>
+        <div class="kpi"><div class="k">Break-Even ACoS</div><div class="v" id="beAcos">—</div></div>
+      </div>
+      <div class="breakdown">
+        <div class="b-row"><span>Factory Cost (USD)</span><span id="b-fac">—</span></div>
+        <div class="b-row"><span>DDP Freight / Unit</span><span id="b-frt">—</span></div>
+        <div class="b-row"><span>Import Duty / Unit</span><span id="b-duty">—</span></div>
+        <div class="b-row"><span>Platform + FBA Fees</span><span id="b-plat">—</span></div>
+        <div class="b-row"><span>Est. Ad Spend / Unit</span><span id="b-ads">—</span></div>
+        <div class="b-row" style="border-top:1px solid #374151;margin-top:6px;padding-top:8px;font-weight:800;color:#fff;">
+          <span>Total Batch Net Profit (<span id="b-moq">500</span> units)</span><span class="green" id="b-batch">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="upsell">
+    <div>
+      <h3 style="font-size:18px;color:#fde68a;margin-bottom:4px;">🏭 Source Direct from China Factories & Yiwu Without Getting Scammed ($9.99)</h3>
+      <p style="font-size:13px;color:#d1d5db;">Get our <b>China Factory & Yiwu Direct Sourcing Playbook</b> — 1688 negotiation scripts, QC checklists, DDP freight forwarder benchmarks + direct Yiwu local sourcing agent access.</p>
+    </div>
+    <a class="btn-gold" href="https://xinrui83.gumroad.com/l/lruxcl" data-gumroad-overlay-checkout="true" onclick="track('checkout_yiwu_playbook')">Get Yiwu Playbook — $9.99</a>
+  </div>
+</div>
+
+<script>
+const API = window.SELLERFORGE_API || '';
+function track(ev){ fetch(API+'/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev,page:'/sourcing'})}).catch(()=>{}); }
+track('pv_sourcing');
+
+function calc() {
+  const rmb = +document.getElementById('rmb').value || 0;
+  const fx = Math.max(1, +document.getElementById('fx').value || 7.25);
+  const moq = Math.max(1, +document.getElementById('moq').value || 1);
+  const kg = +document.getElementById('kg').value || 0;
+  const freightKg = +document.getElementById('freightKg').value || 0;
+  const dutyPct = +document.getElementById('duty').value || 0;
+  const sell = +document.getElementById('sell').value || 0;
+  const refPct = +document.getElementById('refPct').value || 0;
+  const fbaFee = +document.getElementById('fbaFee').value || 0;
+  const acos = +document.getElementById('acos').value || 0;
+
+  const facUsd = rmb / fx;
+  const frtUsd = kg * freightKg;
+  const dutyUsd = facUsd * (dutyPct / 100);
+  const landed = facUsd + frtUsd + dutyUsd;
+  const refUsd = sell * (refPct / 100);
+  const platTotal = refUsd + fbaFee;
+  const adUsd = sell * (acos / 100);
+  const net = sell - landed - platTotal - adUsd;
+  const margin = sell > 0 ? (net / sell) * 100 : 0;
+  const beAcos = sell > 0 ? ((sell - landed - platTotal) / sell) * 100 : 0;
+
+  document.getElementById('landed').textContent = '$' + landed.toFixed(2);
+  const netEl = document.getElementById('netUnit');
+  netEl.textContent = (net >= 0 ? '+$' : '-$') + Math.abs(net).toFixed(2);
+  netEl.className = 'v ' + (net >= 0 ? 'green' : 'red');
+  document.getElementById('margin').textContent = margin.toFixed(1) + '%';
+  document.getElementById('beAcos').textContent = Math.max(0, beAcos).toFixed(1) + '%';
+
+  document.getElementById('b-fac').textContent = '$' + facUsd.toFixed(2);
+  document.getElementById('b-frt').textContent = '$' + frtUsd.toFixed(2);
+  document.getElementById('b-duty').textContent = '$' + dutyUsd.toFixed(2);
+  document.getElementById('b-plat').textContent = '$' + platTotal.toFixed(2);
+  document.getElementById('b-ads').textContent = '$' + adUsd.toFixed(2);
+  document.getElementById('b-moq').textContent = moq;
+  document.getElementById('b-batch').textContent = (net*moq >= 0 ? '+$' : '-$') + Math.abs(net*moq).toLocaleString(undefined,{maximumFractionDigits:0});
+}
+['rmb','fx','moq','kg','freightKg','duty','sell','refPct','fbaFee','acos'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

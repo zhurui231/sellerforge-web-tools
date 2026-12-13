@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Venmo, PayPal & Cash App Payment Link Generator — SellerForge Tools</title>
+<meta name="description" content="Create instant pre-filled Venmo, PayPal.me & Cash App payment links + a single shareable group-pay page in 5 seconds. 100% free, zero signup.">
+<link rel="canonical" href="https://nuhuang.com/paylink">
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
+<style>
+  :root { --bg:#070b14; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --gold:#f59e0b; --venmo:#008CFF; --paypal:#003087; --cashapp:#00D632; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding:14px 24px; border-bottom:1px solid var(--border); background:rgba(7,11,20,.92); position:sticky; top:0; z-index:20; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:16px; }
+  .nav a:hover, .nav a.active { color:#fff; }
+  .brand { font-weight:800; color:#fff !important; margin-left:0 !important; font-size:16px; }
+  .wrap { max-width:980px; margin:30px auto; padding:0 20px; }
+  h1 { font-size:28px; margin-bottom:6px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  input, select { width:100%; background:#0b1120; border:1px solid #374151; color:#fff; border-radius:8px; padding:10px 12px; font-size:14px; }
+  input:focus, select:focus { outline:none; border-color:var(--blue); }
+  .row2 { display:grid; grid-template-columns:1.2fr 1fr; gap:10px; }
+  .link-card { background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .link-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .badge { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; color:#fff; }
+  .url-box { font-family:ui-monospace,monospace; font-size:12px; color:#93c5fd; word-break:break-all; background:#070b14; padding:8px; border-radius:6px; border:1px solid #1f2937; }
+  .btn { border:none; border-radius:8px; padding:9px 14px; font-weight:700; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+  .btn-copy { background:#1f2937; color:#fff; padding:5px 10px; font-size:12px; }
+  .btn-copy:hover { background:#374151; }
+  .btn-green { background:var(--green); color:#042f2e; width:100%; padding:12px; margin-top:8px; font-size:14px; }
+  .btn-blue { background:var(--blue); color:#fff; width:100%; padding:11px; margin-top:8px; font-size:14px; }
+  .btn-gold { background:linear-gradient(135deg,#f59e0b,#d97706); color:#111827; padding:12px 20px; border-radius:9px; font-weight:800; text-decoration:none; font-size:14px; white-space:nowrap; }
+  .upsell { margin-top:24px; background:linear-gradient(135deg,#1e1b4b,#0f172a); border:1px solid #4338ca; border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  /* Shareable recipient pay view */
+  .pay-view { max-width:460px; margin:48px auto; background:var(--card); border:1px solid #334155; border-radius:18px; padding:28px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .pay-amt { font-size:44px; font-weight:900; color:#4ade80; margin:10px 0 4px; }
+  .pay-btn { display:block; width:100%; padding:14px; border-radius:10px; font-weight:800; font-size:16px; color:#fff; text-decoration:none; margin-top:12px; }
+</style>
+<meta property="og:title" content="SellerForge Venmo, PayPal & Cash App Payment Link Generator">
+<meta property="og:description" content="Generate pre-filled amount & memo payment links for Venmo, PayPal.me, and Cash App plus a 1-link shareable group payment page.">
+<meta property="og:url" content="https://nuhuang.com/paylink">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SellerForge Venmo, PayPal & Cash App Payment Link Generator","url":"https://nuhuang.com/paylink","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Generate pre-filled amount & memo payment links for Venmo, PayPal.me, and Cash App plus a 1-link shareable group payment page.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do pre-filled Venmo and PayPal links work?","acceptedAnswer":{"@type":"Answer","text":"They encode your handle, exact dollar amount, and memo directly into official Venmo, PayPal.me, and Cash App URLs so payers finish in one tap."}},{"@type":"Question","name":"Is there any fee or signup?","acceptedAnswer":{"@type":"Answer","text":"Zero fee and zero signup. Everything runs locally in your browser."}}]}]</script>
+</head>
+<body>
+<nav class="nav" id="mainNav">
+  <a href="/" class="brand">⚡ SellerForge Tools</a>
+  <div>
+    <a href="/">AI Suite</a>
+    <a href="/invoice">Invoice PDF</a>
+    <a href="/paylink" class="active">Pay Links</a>
+    <a href="/sourcing">Landed Cost</a>
+    <a href="/trading">Trading Risk</a>
+    <a href="/blog/">Blog</a>
+  </div>
+</nav>
+
+<div id="recipientMode" style="display:none;padding:0 16px;">
+  <div class="pay-view">
+    <div style="font-size:13px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Quick Payment Request</div>
+    <div class="pay-amt" id="rAmt">$0.00</div>
+    <div style="font-size:16px;color:#e2e8f0;margin-bottom:6px;" id="rNote"></div>
+    <div style="font-size:13px;color:#94a3b8;margin-bottom:18px;" id="rTo"></div>
+    <div id="rButtons"></div>
+    <div style="margin-top:22px;padding-top:14px;border-top:1px solid #1f2937;font-size:12px;color:#64748b;">
+      Created free with <a href="/paylink" style="color:#60a5fa;text-decoration:none;">SellerForge PayLink Generator ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="builderMode">
+  <h1>Free Venmo, PayPal &amp; Cash App Payment Link Generator</h1>
+  <p class="sub">Pre-fill the exact amount &amp; memo once — drop 1 link in any group chat or client DM so people pay you in 1 tap. 100% browser-side, zero fees.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:6px;">1. Payment Details</h2>
+      <div class="row2">
+        <div><label>Amount</label><input id="amt" type="number" value="45.00" step="0.5" min="0.01"></div>
+        <div><label>Currency (PayPal)</label>
+          <select id="cur"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="CAD">CAD ($)</option><option value="AUD">AUD ($)</option></select>
+        </div>
+      </div>
+      <label>Note / Memo (e.g. Friday Dinner Split / Website Deposit)</label>
+      <input id="note" value="Friday Dinner Split">
+
+      <label>Your Display Name (for Shareable Pay Page)</label>
+      <input id="owner" value="Alex">
+
+      <h2 style="font-size:16px;margin:18px 0 6px;">2. Your Handles (Fill at least 1)</h2>
+      <label>Venmo Username (without @)</label>
+      <input id="venmo" placeholder="e.g. alex-morgan" value="alex-morgan">
+
+      <label>PayPal.me Username</label>
+      <input id="paypal" placeholder="e.g. alexmorgan" value="alexmorgan">
+
+      <label>Cash App $Cashtag (without $)</label>
+      <input id="cashapp" placeholder="e.g. alexmorgan" value="alexmorgan">
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:12px;">3. Ready-to-Send Payment Links</h2>
+      <div id="linksOut"></div>
+
+      <button class="btn btn-green" onclick="copySharePage()">🔗 Copy 1-Link All-in-One Pay Page</button>
+      <button class="btn btn-blue" onclick="copyGroupMsg()">💬 Copy Ready Group-Chat Message</button>
+      <div id="toast" style="font-size:12px;color:#4ade80;margin-top:8px;min-height:18px;"></div>
+    </div>
+  </div>
+
+  <div class="upsell">
+    <div>
+      <h3 style="font-size:18px;color:#fde68a;margin-bottom:4px;">🧾 Collecting Client Payments? Send Matching Invoices &amp; Contracts ($7.99)</h3>
+      <p style="font-size:13px;color:#d1d5db;">Grab our <b>Freelance Proposal PDF Builder + Service Agreement + Payment Chaser Kit</b> — or use our <a href="/invoice" style="color:#60a5fa;">Free Watermark-Free PDF Invoice Generator</a>.</p>
+    </div>
+    <a class="btn-gold" href="https://xinrui83.gumroad.com/l/dixhee" data-gumroad-overlay-checkout="true" onclick="track('checkout_paylink_kit')">Get Client Billing Kit — $7.99</a>
+  </div>
+</div>
+
+<script>
+const API = window.SELLERFORGE_API || '';
+function track(ev){ fetch(API+'/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev,page:'/paylink'})}).catch(()=>{}); }
+
+function cleanHandle(s){ return String(s||'').trim().replace(/^[@$]+/, '').replace(/\s+/g,''); }
+
+function buildUrls(v, p, c, amt, cur, note) {
+  const a = (+amt || 0).toFixed(2);
+  const out = [];
+  if (v) out.push({ id:'venmo', name:'Venmo', color:'#008CFF', url:`https://venmo.com/${encodeURIComponent(v)}?txn=pay&amount=${a}&note=${encodeURIComponent(note||'')}` });
+  if (p) out.push({ id:'paypal', name:'PayPal.me', color:'#0070BA', url:`https://www.paypal.me/${encodeURIComponent(p)}/${a}${cur||'USD'}` });
+  if (c) out.push({ id:'cashapp', name:'Cash App', color:'#00D632', url:`https://cash.app/$${encodeURIComponent(c)}/${a}` });
+  return out;
+}
+
+// Check if opened as a shared recipient pay page (#v=...&p=...&c=...&a=...&n=...)
+const hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+if (hashParams.get('a') && (hashParams.get('v') || hashParams.get('p') || hashParams.get('c'))) {
+  track('pv_paylink_recipient');
+  document.getElementById('builderMode').style.display = 'none';
+  document.getElementById('recipientMode').style.display = 'block';
+  const cur = hashParams.get('cur') || 'USD';
+  const sym = { USD:'$', EUR:'€', GBP:'£', CAD:'C$', AUD:'A$' }[cur] || '$';
+  const amt = (+hashParams.get('a')).toFixed(2);
+  const note = hashParams.get('n') || 'Payment';
+  const owner = hashParams.get('o') || '';
+  document.getElementById('rAmt').textContent = sym + amt;
+  document.getElementById('rNote').textContent = note;
+  document.getElementById('rTo').textContent = owner ? `Pay to ${owner}` : 'Choose your preferred app below:';
+  const urls = buildUrls(hashParams.get('v'), hashParams.get('p'), hashParams.get('c'), amt, cur, note);
+  document.getElementById('rButtons').innerHTML = urls.map(u =>
+    `<a class="pay-btn" style="background:${u.color}" href="${u.url}" target="_blank" rel="noopener">Pay ${sym}${amt} with ${u.name} →</a>`
+  ).join('');
+} else {
+  track('pv_paylink_builder');
+}
+
+function getState() {
+  return {
+    amt: document.getElementById('amt').value,
+    cur: document.getElementById('cur').value,
+    note: document.getElementById('note').value.trim(),
+    owner: document.getElementById('owner').value.trim(),
+    v: cleanHandle(document.getElementById('venmo').value),
+    p: cleanHandle(document.getElementById('paypal').value),
+    c: cleanHandle(document.getElementById('cashapp').value)
+  };
+}
+
+function render() {
+  const s = getState();
+  const urls = buildUrls(s.v, s.p, s.c, s.amt, s.cur, s.note);
+  const el = document.getElementById('linksOut');
+  if (!urls.length) {
+    el.innerHTML = '<div style="color:#9ca3af;font-size:13px;">Enter at least one Venmo, PayPal.me, or Cash App handle on the left.</div>';
+    return;
+  }
+  el.innerHTML = urls.map(u => `
+    <div class="link-card">
+      <div class="link-head">
+        <span class="badge" style="background:${u.color}">${u.name}</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-copy" onclick="copyText('${u.url.replace(/'/g,"\\'")}', '${u.name} link copied!')">Copy</button>
+          <a class="btn btn-copy" href="${u.url}" target="_blank" rel="noopener">Test ↗</a>
+        </div>
+      </div>
+      <div class="url-box">${u.url}</div>
+    </div>
+  `).join('');
+}
+
+function copyText(txt, msg) {
+  navigator.clipboard.writeText(txt);
+  const t = document.getElementById('toast');
+  t.textContent = '✅ ' + msg;
+  setTimeout(() => t.textContent = '', 3000);
+}
+
+function copySharePage() {
+  const s = getState();
+  const q = new URLSearchParams();
+  if (s.v) q.set('v', s.v);
+  if (s.p) q.set('p', s.p);
+  if (s.c) q.set('c', s.c);
+  q.set('a', (+s.amt || 0).toFixed(2));
+  q.set('cur', s.cur);
+  if (s.note) q.set('n', s.note);
+  if (s.owner) q.set('o', s.owner);
+  const url = `${location.origin}/paylink#${q.toString()}`;
+  track('run_paylink_share');
+  copyText(url, 'All-in-One Shareable Pay Page URL copied!');
+}
+
+function copyGroupMsg() {
+  const s = getState();
+  const urls = buildUrls(s.v, s.p, s.c, s.amt, s.cur, s.note);
+  const lines = [`Quick payment link for ${s.note || 'our split'} ($${(+s.amt||0).toFixed(2)}):`];
+  urls.forEach(u => lines.push(`• ${u.name}: ${u.url}`));
+  track('run_paylink_msg');
+  copyText(lines.join('\n'), 'Group chat payment message copied!');
+}
+
+['amt','cur','note','owner','venmo','paypal','cashapp'].forEach(id => document.getElementById(id).addEventListener('input', render));
+render();
+</script>
+</body>
+</html>
