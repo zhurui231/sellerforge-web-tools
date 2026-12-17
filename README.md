@@ -1,11 +1,25 @@
-# SellerForge Web Tools
+# SellerForge Web Tools & SnapVee Studio
 
 [![CI](https://github.com/zhurui231/sellerforge-web-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/zhurui231/sellerforge-web-tools/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-Privacy-first, zero-signup browser utilities, subtitle/media packages, and edge streaming workers built for developers, creators, and indie e-commerce operators.
+Privacy-first creator utilities, multi-platform watermark-free video/subtitle tools, AI watermark remover, and zero-build browser tools built for developers, content creators, and cross-border e-commerce sellers.
 
-Live hosted suite: **[nuhuang.com/snapvee](https://nuhuang.com/snapvee)** · **[nuhuang.com/diagram](https://nuhuang.com/diagram)**
+### Live Hosted Suite (Online · Zero Install)
+| Tool | What It Does | Live URL |
+|---|---|---|
+| **SnapVee Studio** | Watermark-free HD video & MP3 downloader (Douyin / Xiaohongshu / YouTube / Bilibili / TikTok / 100+ sites) + AI bilingual subtitles, mindmaps, 7-platform social formatter (WeChat / XHS / Douyin / X) & 2K AI cover generator | **[nuhuang.com/snapvee](https://nuhuang.com/snapvee)** |
+| **AI Watermark Remover** | In-browser AI object, text & watermark eraser for e-commerce product shots and social images | **[nuhuang.com/ai-watermark](https://nuhuang.com/ai-watermark)** |
+| **Diagram Studio** | Mermaid 11 & plain-text arrow diagram builder with watermark-free SVG & 2x PNG export | **[nuhuang.com/diagram](https://nuhuang.com/diagram)** |
+| **E-Commerce Calculators** | Watermark-free invoice builder, cross-border margin & trading risk calculators | **[nuhuang.com](https://nuhuang.com)** |
+
+> **中文简介**：开源免安装浏览器效率工具集 + 在线旗舰工作台 **[SnapVee Studio (nuhuang.com/snapvee)](https://nuhuang.com/snapvee)**，支持 **抖音 / 小红书 / B站 / YouTube / TikTok 无水印高清原画下载、原声 MP3 提取、AI 双语字幕与脑图、7 大社媒一键排版、商业封面生成** 及 **[AI 图片去水印 (nuhuang.com/ai-watermark)](https://nuhuang.com/ai-watermark)**。免费注册即享 540p 无水印直下与 7 天 AI 试用额度。
+
+---
+
+## Companion Chrome & Edge Extensions (Live on Official Stores)
+- **AIChat2Doc Pro** — Export ChatGPT, Claude & Gemini long conversations cleanly to **PDF, Word (.docx) & Markdown** with intact code blocks, tables & math formulas → **[Install on Chrome Web Store](https://chromewebstore.google.com/detail/gmfmmaecbnpooabplgampgbabgkmbeic)**
+- **EcomAsset Pro** — One-click batch downloader for high-res e-commerce product images, SKU variants & listing assets → **[Install on Chrome Web Store](https://chromewebstore.google.com/detail/jgnggjnmpaaokklcdcfehnbhfmfpigik)**
 
 ---
 
@@ -63,9 +77,9 @@ npm test
 
 ---
 
-## Companion Chrome Extensions
+## Official Browser Extensions
 - **AIChat2Doc Pro** ([Chrome Web Store](https://chromewebstore.google.com/detail/gmfmmaecbnpooabplgampgbabgkmbeic)) — Export ChatGPT, Claude & Gemini chats cleanly to PDF, Word & Markdown.
-- **EcomAsset Pro** ([Chrome Web Store](https://chromewebstore.google.com/detail/gmfmmaecbnpooabplgampgbabgkmbeic)) — Batch extract clean product images & assets for e-commerce operators.
+- **EcomAsset Pro** ([Chrome Web Store](https://chromewebstore.google.com/detail/jgnggjnmpaaokklcdcfehnbhfmfpigik)) — Batch extract clean product images & assets for e-commerce operators.
 
 ## License
 Released under the [MIT License](./LICENSE).
